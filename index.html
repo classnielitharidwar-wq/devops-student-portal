@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f6;--surface:#fff;--ink:#16302f;--muted:#5d7270;--line:#d9e3e2;--brand:#0f5c57;--brand-ink:#fff;--accent:#f0a830;--ok:#1b8a4b;--bad:#c0392b;
+--d:"Bricolage Grotesque",Georgia,serif;--b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a19;--surface:#15262a;--ink:#e6f0ef;--muted:#92aaa8;--line:#25403f;--brand:#3ec0b5;--brand-ink:#08201e;--accent:#f0b84a;--ok:#4fd08a;--bad:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0e1a19;--surface:#15262a;--ink:#e6f0ef;--muted:#92aaa8;--line:#25403f;--brand:#3ec0b5;--brand-ink:#08201e;--accent:#f0b84a;--ok:#4fd08a;--bad:#ff7b6b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--b)}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px}
+.login-card h1{font-size:30px;margin-bottom:6px}
+.login-card p{color:var(--muted);margin:0 0 22px}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer}
+.btn.full{width:100%;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:10px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* shell */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--brand);color:var(--brand-ink);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside .logo{font:700 20px var(--d);padding:0 10px 18px}
+.nav{background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;opacity:.82;font-weight:500}
+.nav:hover{opacity:1;background:rgba(255,255,255,.12)}
+.nav.on{opacity:1;background:var(--accent);color:#2a1d00}
+aside .sp{flex:1}
+main{padding:28px clamp(16px,4vw,44px);max-width:1100px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.top h2{font-size:30px}.top p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:17px;margin-bottom:12px}
+.stat b{display:block;font:700 34px var(--d)}
+.stat span{color:var(--muted);font-size:13px}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .g{flex:1}
+.row small{color:var(--muted)}
+.done .g strong{text-decoration:line-through;color:var(--muted)}
+.tt{display:grid;grid-template-columns:70px repeat(5,minmax(110px,1fr));gap:6px;min-width:700px}
+.tt div{padding:8px;border-radius:8px;font-size:13px}
+.tt .h{font-weight:600;color:var(--muted)}
+.tt .c{background:var(--bg);border-left:4px solid var(--brand)}
+.tt .c.b{border-color:var(--accent)}
+.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.add input{flex:1;min-width:160px}
+.prof{display:grid;gap:0 20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#2a1d00;display:grid;place-items:center;font:700 24px var(--d);margin-bottom:12px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:760px){
+#app{grid-template-columns:1fr}
+aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}
+aside .logo{width:100%;padding:0 6px 6px}aside .sp{display:none}
+.nav{padding:8px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="login-card">
+    <h1>Maple Ridge College</h1>
+    <p>Sign in to see your grades, timetable, and assignments.</p>
+    <label for="sid">Student ID</label>
+    <input id="sid" autocomplete="username" placeholder="e.g. 20240117">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Your password">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn full" id="go">Sign in</button>
+    <div class="hint">Demo account: ID <b>20240117</b>, password <b>student</b></div>
+  </div>
+</section>
+
+<div id="app" class="hide">
+  <aside>
+    <div class="logo">Maple Ridge</div>
+    <button class="nav on" data-v="home">Overview</button>
+    <button class="nav" data-v="grades">Grades</button>
+    <button class="nav" data-v="time">Timetable</button>
+    <button class="nav" data-v="tasks">Assignments</button>
+    <button class="nav" data-v="me">Profile</button>
+    <div class="sp"></div>
+    <button class="nav" id="out">Sign out</button>
+  </aside>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const STUDENT={id:"20240117",pw:"student",name:"Aisha Rahman",program:"BSc Computer Science",year:"Year 2, Semester 3",email:"aisha.rahman@mapleridge.edu",phone:"+91 98765 43210",advisor:"Dr. Neil Fernandes"};
+const COURSES=[
+ {code:"CS201",name:"Data Structures",credit:4,mark:88,att:94,teacher:"Dr. Mehta"},
+ {code:"CS215",name:"Database Systems",credit:3,mark:81,att:90,teacher:"Prof. Iyer"},
+ {code:"MA210",name:"Discrete Mathematics",credit:3,mark:74,att:85,teacher:"Dr. Kapoor"},
+ {code:"CS230",name:"Computer Networks",credit:3,mark:92,att:97,teacher:"Dr. Fernandes"},
+ {code:"HU101",name:"Technical Writing",credit:2,mark:79,att:88,teacher:"Ms. Dsouza"}];
+const DAYS=["Mon","Tue","Wed","Thu","Fri"];
+const TT={9:["CS201","MA210","CS215","CS201","CS230"],11:["CS215","CS230","HU101","MA210","CS215"],14:["HU101","CS201","","CS230","MA210"]};
+const DEF_TASKS=[
+ {id:1,t:"Binary tree traversal lab",c:"CS201",d:"2026-12-07",done:false},
+ {id:2,t:"ER diagram for library system",c:"CS215",d:"2026-12-09",done:false},
+ {id:3,t:"Proof set 5",c:"MA210",d:"2026-12-05",done:false},
+ {id:4,t:"Subnetting worksheet",c:"CS230",d:"2026-11-28",done:true}];
+const $=s=>document.querySelector(s);
+const grade=m=>m>=90?"A":m>=80?"B":m>=70?"C":m>=60?"D":"F";
+const pts=m=>m>=90?4:m>=80?3:m>=70?2:m>=60?1:0;
+const gpa=()=>(COURSES.reduce((s,c)=>s+pts(c.mark)*c.credit,0)/COURSES.reduce((s,c)=>s+c.credit,0)).toFixed(2);
+const avgAtt=()=>Math.round(COURSES.reduce((s,c)=>s+c.att,0)/COURSES.length);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+let tasks=DEF_TASKS,view="home";
+try{const s=localStorage.getItem("portal-tasks");if(s)tasks=JSON.parse(s)}catch(e){}
+const save=()=>{try{localStorage.setItem("portal-tasks",JSON.stringify(tasks))}catch(e){}};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2000)}
+
+function login(){
+  const id=$("#sid").value.trim(),pw=$("#pw").value;
+  if(!id||!pw){$("#err").textContent="Enter your student ID and password.";return}
+  if(id!==STUDENT.id||pw!==STUDENT.pw){$("#err").textContent="Student ID or password is incorrect. Check them and try again.";return}
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");render();
+}
+$("#go").onclick=login;
+[$("#sid"),$("#pw")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")login()}));
+$("#out").onclick=()=>{$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pw").value="";$("#err").textContent=""};
+document.querySelectorAll(".nav[data-v]").forEach(b=>b.onclick=()=>{
+  view=b.dataset.v;document.querySelectorAll(".nav[data-v]").forEach(x=>x.classList.toggle("on",x===b));render();
+});
+
+const head=(h,p)=>`<div class="top"><div><h2>${h}</h2><p>${p}</p></div></div>`;
+const taskRows=list=>list.length?list.map(t=>`<div class="row ${t.done?"done":""}">
+  <input type="checkbox" style="width:auto" ${t.done?"checked":""} data-tg="${t.id}" aria-label="Mark ${esc(t.t)} as done">
+  <div class="g"><strong>${esc(t.t)}</strong><br><small>${esc(t.c)} · due ${fmt(t.d)}</small></div>
+  <button class="btn ghost" data-rm="${t.id}" aria-label="Remove ${esc(t.t)}">Remove</button></div>`).join(""):`<p style="color:var(--muted)">No assignments here. Add one below.</p>`;
+
+const V={
+home(){
+  const open=tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
+  const today=DAYS[Math.min(Math.max(new Date().getDay()-1,0),4)];
+  const ti=DAYS.indexOf(today);
+  const classes=Object.entries(TT).filter(([h,r])=>r[ti]).map(([h,r])=>`<div class="row"><b style="width:56px">${h}:00</b><div class="g">${COURSES.find(c=>c.code===r[ti]).name}<br><small>${r[ti]}</small></div></div>`).join("");
+  return head(`Welcome back, ${STUDENT.name.split(" ")[0]}`,`${STUDENT.program} · ${STUDENT.year}`)+`
+  <div class="grid">
+   <div class="card stat"><b>${gpa()}</b><span>Current GPA</span></div>
+   <div class="card stat"><b>${avgAtt()}%</b><span>Average attendance</span></div>
+   <div class="card stat"><b>${open.length}</b><span>Assignments due</span></div>
+   <div class="card stat"><b>${COURSES.reduce((s,c)=>s+c.credit,0)}</b><span>Credits this semester</span></div></div>
+  <div class="two">
+   <div class="card"><h3>Next due</h3>${open.slice(0,3).map(t=>`<div class="row"><div class="g"><strong>${esc(t.t)}</strong><br><small>${esc(t.c)}</small></div><span class="pill">${fmt(t.d)}</span></div>`).join("")||"<p>You’re all caught up.</p>"}</div>
+   <div class="card"><h3>Classes on ${today}</h3>${classes||"<p>No classes scheduled.</p>"}</div></div>`},
+grades(){
+  return head("Grades","Marks and attendance for this semester")+`<div class="card wrap"><table>
+  <tr><th>Course</th><th>Teacher</th><th>Credits</th><th>Mark</th><th>Grade</th><th>Attendance</th></tr>
+  ${COURSES.map(c=>`<tr><td><strong>${c.name}</strong><br><small style="color:var(--muted)">${c.code}</small></td><td>${c.teacher}</td><td>${c.credit}</td>
+  <td>${c.mark}%</td><td><span class="pill">${grade(c.mark)}</span></td>
+  <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${c.att}%;${c.att<85?"background:var(--bad)":""}"></i></div>${c.att}%</div></td></tr>`).join("")}</table>
+  <p style="margin:14px 0 0"><strong>GPA ${gpa()}</strong> on a 4.0 scale. Attendance below 85% is shown in red.</p></div>`},
+time(){
+  const cell=(h,i)=>{const code=TT[h][i];if(!code)return`<div></div>`;const c=COURSES.find(x=>x.code===code);return`<div class="c ${i%2?"b":""}"><strong>${code}</strong><br>${c.name}</div>`};
+  return head("Timetable","Your weekly class schedule")+`<div class="card wrap"><div class="tt"><div class="h"></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join("")}
+  ${Object.keys(TT).map(h=>`<div class="h">${h}:00</div>${DAYS.map((d,i)=>cell(h,i)).join("")}`).join("")}</div></div>`},
+tasks(){
+  const s=[...tasks].sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d));
+  return head("Assignments","Tick them off as you finish. Changes are saved in this browser.")+`<div class="card">${taskRows(s)}
+  <div class="add"><input id="nt" placeholder="Assignment title" aria-label="Assignment title">
+  <select id="nc" style="width:auto" aria-label="Course">${COURSES.map(c=>`<option>${c.code}</option>`).join("")}</select>
+  <input id="nd" type="date" style="width:auto" aria-label="Due date"><button class="btn" id="na">Add assignment</button></div></div>`},
+me(){
+  const f=(k,v)=>`<div class="row"><small style="width:90px">${k}</small><div class="g">${esc(v)}</div></div>`;
+  return head("Profile","Your details on file")+`<div class="card"><div class="avatar">${STUDENT.name.split(" ").map(w=>w[0]).join("")}</div>
+  <h3 style="font-size:22px;margin-bottom:8px">${STUDENT.name}</h3><div class="prof"><div>${f("Student ID",STUDENT.id)}${f("Program",STUDENT.program)}${f("Year",STUDENT.year)}</div>
+  <div>${f("Email",STUDENT.email)}${f("Phone",STUDENT.phone)}${f("Advisor",STUDENT.advisor)}</div></div></div>`}
+};
+function render(){
+  $("#view").innerHTML=V[view]();
+  document.querySelectorAll("[data-tg]").forEach(b=>b.onchange=()=>{const t=tasks.find(x=>x.id==b.dataset.tg);t.done=b.checked;save();toast(t.done?"Marked as done":"Marked as not done");render()});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{tasks=tasks.filter(x=>x.id!=b.dataset.rm);save();toast("Assignment removed");render()});
+  const na=$("#na");
+  if(na)na.onclick=()=>{const t=$("#nt").value.trim(),d=$("#nd").value;
+    if(!t||!d){toast("Add a title and a due date");return}
+    tasks.push({id:Date.now(),t,c:$("#nc").value,d,done:false});save();toast("Assignment added");render()};
+}
+</script>
+</body>
+</html>
